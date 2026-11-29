@@ -1,0 +1,67 @@
+<?php
+
+return [
+
+    /*
+    |--------------------------------------------------------------------------
+    | Tesseract Engine
+    |--------------------------------------------------------------------------
+    |
+    | The Tesseract binary, the folder that holds the trained model, and the
+    | language passed to "-l". A null tessdata dir uses Tesseract's default.
+    |
+    */
+
+    'tesseract_binary' => env('OCR_TESSERACT_BINARY', 'tesseract'),
+
+    'tessdata_dir' => env('OCR_TESSDATA_DIR'),
+
+    'lang' => env('OCR_LANG', 'ckb'),
+
+    'model_version' => env('OCR_MODEL_VERSION', 'ckb-v1.0'),
+
+    /*
+    |--------------------------------------------------------------------------
+    | Recognition Defaults
+    |--------------------------------------------------------------------------
+    |
+    | The default mode is one of "line", "block" or "page" (see OcrMode).
+    | The timeout is in seconds per Tesseract call.
+    |
+    */
+
+    'default_mode' => env('OCR_DEFAULT_MODE', 'block'),
+
+    'timeout' => (int) env('OCR_TIMEOUT', 60),
+
+    'preprocess' => (bool) env('OCR_PREPROCESS', true),
+
+    /*
+    |--------------------------------------------------------------------------
+    | Uploads and Documents
+    |--------------------------------------------------------------------------
+    */
+
+    'max_upload_kb' => (int) env('OCR_MAX_UPLOAD_KB', 10240),
+
+    'max_pdf_pages' => (int) env('OCR_MAX_PDF_PAGES', 50),
+
+    'pdf_dpi' => (int) env('OCR_PDF_DPI', 300),
+
+    'keep_uploads' => (bool) env('OCR_KEEP_UPLOADS', false),
+
+    'retention_days' => (int) env('OCR_RETENTION_DAYS', 7),
+
+    /*
+    |--------------------------------------------------------------------------
+    | Rate Limits
+    |--------------------------------------------------------------------------
+    */
+
+    'rate_per_minute' => (int) env('OCR_RATE_PER_MINUTE', 30),
+
+    'demo_rate_per_minute' => (int) env('OCR_DEMO_RATE_PER_MINUTE', 10),
+
+    'demo_max_upload_kb' => (int) env('OCR_DEMO_MAX_UPLOAD_KB', 5120),
+
+];
