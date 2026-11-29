@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using these metadata."
+title: "Kurdish OCR: A REST API and Web Demo for Sorani Kurdish Text Recognition"
+type: software
+authors:
+  - given-names: "Rebin"
+    family-names: "<FAMILY_NAME>"
+    affiliation: "<AFFILIATION>"
+version: 1.0.0
+date-released: 2026-11-29
+license: Apache-2.0
+repository-code: "https://github.com/RebinMA/Kurdish-OCR"
+url: "https://ocr.rebin.info"
+keywords:
+  - OCR
+  - Kurdish
+  - Sorani
+  - Central Kurdish
+  - Tesseract
+  - Laravel

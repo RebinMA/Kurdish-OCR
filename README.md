@@ -2,9 +2,16 @@
 
 <p dir="rtl" lang="ckb"><strong>ناسینەوەی دەقی کوردی</strong></p>
 
+[![tests](https://github.com/RebinMA/Kurdish-OCR/actions/workflows/tests.yml/badge.svg)](https://github.com/RebinMA/Kurdish-OCR/actions/workflows/tests.yml)
+[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
+![PHP 8.5](https://img.shields.io/badge/PHP-8.5-777bb4.svg)
+![Laravel 13](https://img.shields.io/badge/Laravel-13-ff2d20.svg)
+
+**Live demo:** [ocr.rebin.info](https://ocr.rebin.info) — no sign-up needed.
+
 A REST API and a small public web demo that turn images and PDFs of **Sorani Kurdish** text into editable Unicode text. OCR is done by [Tesseract 5](https://github.com/tesseract-ocr/tesseract) with a custom-trained Sorani model (`ckb.traineddata`). The app is built on Laravel 13 and PHP 8.5.
 
-![The web demo](docs/demo.png)
+[![The web demo](docs/demo.png)](https://ocr.rebin.info)
 
 ## Features
 
@@ -35,9 +42,9 @@ A REST API and a small public web demo that turn images and PDFs of **Sorani Kur
 
 ## The model
 
-The trained model is **not** in this repository. It has its own license.
+The demo runs the custom-trained Sorani model `ckb-v1.0`.
 
-> **Download:** Hugging Face link coming soon.
+The model file is **not** in this repository. It will be published separately, under its own license, together with evaluation results. Until then, try it in the [live demo](https://ocr.rebin.info). To be notified when it's released, watch this repository's releases.
 
 Put `ckb.traineddata` in any folder, and point `OCR_TESSDATA_DIR` at that folder. If you leave `OCR_TESSDATA_DIR` empty, Tesseract looks in its default tessdata folder (on Homebrew, `/opt/homebrew/share/tessdata`).
 
@@ -220,6 +227,19 @@ curl -X DELETE -H "Authorization: Bearer $TOKEN" -H "Accept: application/json" $
 
 Open `http://localhost:8000/`. Pick, drop or paste an image, choose a layout, and press **Run OCR**. The demo posts to `POST /demo/ocr`, which is CSRF-protected, accepts images only (up to `OCR_DEMO_MAX_UPLOAD_KB`), is rate limited per IP, and returns the same JSON as the API.
 
+## Limitations
+
+- Works best on clear printed text: screenshots, scans and clean photos.
+- Handwriting, heavily degraded scans and complex multi-column layouts aren't handled well yet.
+- Lines mixing Kurdish with other scripts may be less accurate.
+
+## Roadmap
+
+- [ ] Model `ckb-v1.1`, fine-tuned on real scanned text
+- [ ] Public model release with evaluation results (CER / WER)
+- [ ] Public test set of real Sorani text images
+- [ ] Research paper
+
 ## Docker
 
 ```bash
@@ -276,9 +296,36 @@ POST /documents ──► store file ──► ProcessOcrDocument (queue "ocr")
 
 Every external program runs through Laravel's `Process` facade with an argument array, never a shell string, and with a timeout.
 
+## Citation
+
+> If you use this project in research, please cite it. GitHub's "Cite this repository" button gives APA and BibTeX from [`CITATION.cff`](CITATION.cff).
+
+```bibtex
+@software{kurdish_ocr_2026,
+  author  = {<FAMILY_NAME>, Rebin},
+  title   = {Kurdish OCR: A REST API and Web Demo for Sorani Kurdish Text Recognition},
+  year    = {2026},
+  version = {1.0.0},
+  url     = {https://github.com/RebinMA/Kurdish-OCR}
+}
+```
+
+A paper describing the model is in preparation; this section will be updated when it is published.
+
+## Contributing
+
+- Bug reports and feature requests: [GitHub Issues](https://github.com/RebinMA/Kurdish-OCR/issues).
+- Pull requests are welcome. Run `composer test` (Pint, PHPStan and tests) before opening one.
+- Security issues: report privately through GitHub's "Report a vulnerability" ([Security tab](https://github.com/RebinMA/Kurdish-OCR/security)), not in public issues.
+
 ## Author
 
 Created and maintained by **Rebin** ([@RebinMA](https://github.com/RebinMA)).
+
+## Acknowledgements
+
+- [Tesseract OCR](https://github.com/tesseract-ocr/tesseract) (Apache-2.0)
+- Logo: the "Kurdish Language" calligraphy by Effective Light and Sarchia, from Wikimedia Commons, public domain (see [NOTICE](NOTICE))
 
 ## License
 
