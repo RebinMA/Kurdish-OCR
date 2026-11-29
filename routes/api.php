@@ -3,6 +3,7 @@
 use App\Http\Controllers\Api\V1\DocumentController;
 use App\Http\Controllers\Api\V1\OcrController;
 use App\Http\Controllers\HealthController;
+use App\Http\Middleware\EnsureOcrApiIsEnabled;
 use App\Models\OcrDocument;
 use App\Models\User;
 use Illuminate\Support\Facades\Auth;
@@ -20,7 +21,7 @@ Route::bind('document', function (string $id): OcrDocument {
         ->findOrFail($id);
 });
 
-Route::prefix('v1')->name('api.v1.')->group(function () {
+Route::prefix('v1')->name('api.v1.')->middleware(EnsureOcrApiIsEnabled::class)->group(function () {
     Route::get('health', HealthController::class)->name('health');
 
     Route::post('ocr', [OcrController::class, 'store'])->name('ocr');

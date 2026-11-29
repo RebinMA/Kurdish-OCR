@@ -13,6 +13,18 @@ function ocrImage(): UploadedFile
     return UploadedFile::fake()->image('line.png', 400, 40);
 }
 
+it('hides the API behind a 404 when it is turned off', function () {
+    config(['ocr.api_enabled' => false]);
+    $engine = fakeOcrEngine();
+    Sanctum::actingAs(User::factory()->create(), ['ocr']);
+
+    $this->postJson(route('api.v1.ocr'), ['file' => ocrImage()])
+        ->assertNotFound()
+        ->assertJsonPath('error.code', 'not_found');
+    $this->getJson(route('api.v1.health'))->assertNotFound();
+    expect($engine->calls)->toBeEmpty();
+});
+
 it('returns 401 without a token', function () {
     $this->postJson(route('api.v1.ocr'), ['file' => ocrImage()])
         ->assertUnauthorized()

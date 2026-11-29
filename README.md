@@ -60,7 +60,7 @@ Set the model folder in `.env`:
 OCR_TESSDATA_DIR=/path/to/folder/with/ckb.traineddata
 ```
 
-Check that Tesseract can see the model:
+With `OCR_API_ENABLED=true`, check that Tesseract can see the model:
 
 ```bash
 php artisan serve
@@ -74,7 +74,7 @@ php artisan ocr:token you@example.com --name=laptop
 php artisan ocr:token you@example.com --revoke   # delete all of this user's tokens
 ```
 
-There is no public sign-up endpoint. Tokens are issued only with this command.
+Public sign-up is turned off (Fortify's `registration` feature is disabled in `config/fortify.php`). Tokens are issued only with this command.
 
 ### Running the queue worker
 
@@ -92,6 +92,7 @@ Every option lives in `config/ocr.php` and is read from `.env`. See `.env.exampl
 
 | Key | Default | Meaning |
 |---|---|---|
+| `OCR_API_ENABLED` | `false` | Turn on the `/api/v1` endpoints. When off they all return 404; the web demo still works. |
 | `OCR_TESSERACT_BINARY` | `tesseract` | Path to the binary. Use an absolute path under Herd, Valet or PHP-FPM, whose `PATH` usually lacks Homebrew. |
 | `OCR_PDFINFO_BINARY` | `pdfinfo` | Path to poppler's `pdfinfo` (same advice) |
 | `OCR_PDFTOPPM_BINARY` | `pdftoppm` | Path to poppler's `pdftoppm` (same advice) |
@@ -113,6 +114,8 @@ Every option lives in `config/ocr.php` and is read from `.env`. See `.env.exampl
 | `OCR_GITHUB_URL` | this repo | Repository link in the demo footer (empty hides it) |
 
 ## API reference
+
+The API is **off by default**. Set `OCR_API_ENABLED=true` to turn it on; until then every `/api/v1` route returns 404.
 
 Base URL: `/api/v1`. Send `Accept: application/json`. Authenticated endpoints need `Authorization: Bearer <token>`.
 
