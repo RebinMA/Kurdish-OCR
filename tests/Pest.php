@@ -1,5 +1,7 @@
 <?php
 
+use App\Contracts\OcrEngine;
+use App\Ocr\FakeOcrEngine;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -47,4 +49,16 @@ expect()->extend('toBeOne', function () {
 function something()
 {
     // ..
+}
+
+/**
+ * Swap the real Tesseract engine for an in-memory fake and return it.
+ */
+function fakeOcrEngine(): FakeOcrEngine
+{
+    $engine = new FakeOcrEngine;
+
+    app()->instance(OcrEngine::class, $engine);
+
+    return $engine;
 }
