@@ -24,6 +24,7 @@ class OcrServiceProvider extends ServiceProvider
             tessdataDir: config('ocr.tessdata_dir') ?: null,
             timeout: (int) config('ocr.timeout'),
             modelVersion: (string) config('ocr.model_version'),
+            preserveInterwordSpaces: (bool) config('ocr.preserve_interword_spaces'),
         ));
 
         $this->app->bind(ImagePreprocessor::class, fn (): ImagePreprocessor => new ImagePreprocessor(

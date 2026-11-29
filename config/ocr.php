@@ -37,6 +37,13 @@ return [
     'preprocess' => (bool) env('OCR_PREPROCESS', true),
 
     /*
+    | Passes "-c preserve_interword_spaces=1" to Tesseract. Off by default: with the
+    | ckb model it drops real spaces between RTL words (e.g. "کوێ بەرم" → "کوێبەرم").
+    */
+
+    'preserve_interword_spaces' => (bool) env('OCR_PRESERVE_INTERWORD_SPACES', false),
+
+    /*
     |--------------------------------------------------------------------------
     | Uploads and Documents
     |--------------------------------------------------------------------------

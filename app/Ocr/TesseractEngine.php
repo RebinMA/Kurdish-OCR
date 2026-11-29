@@ -18,6 +18,7 @@ class TesseractEngine implements OcrEngine
         private readonly ?string $tessdataDir,
         private readonly int $timeout,
         private readonly string $modelVersion,
+        private readonly bool $preserveInterwordSpaces = false,
     ) {}
 
     public function recognize(string $imagePath, OcrOptions $options): OcrResult
@@ -80,7 +81,7 @@ class TesseractEngine implements OcrEngine
             $this->binary, $imagePath, 'stdout',
             '-l', $this->language,
             '--psm', (string) $options->mode->psm(),
-            '-c', 'preserve_interword_spaces=1',
+            ...($this->preserveInterwordSpaces ? ['-c', 'preserve_interword_spaces=1'] : []),
             ...$this->tessdataArguments(),
         ];
     }
