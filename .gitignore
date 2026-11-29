@@ -43,3 +43,4 @@ yarn-error.log
 /storage/app/private/tmp/*
 /models/*
 !/models/.gitkeep
+/OCR_API_SPEC.md
