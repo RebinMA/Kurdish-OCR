@@ -22,6 +22,7 @@
     <body class="min-h-screen bg-zinc-50 font-sans text-zinc-900 antialiased dark:bg-zinc-950 dark:text-zinc-100">
         <main class="mx-auto flex max-w-3xl flex-col gap-8 px-4 py-10 sm:py-16">
             <header class="space-y-2 text-center">
+                <x-app-logo-icon class="mx-auto h-16 w-auto" aria-hidden="true" />
                 <h1 class="font-naskh text-4xl font-semibold leading-relaxed" dir="rtl" lang="ckb">ناسینەوەی دەقی کوردی</h1>
                 <p class="text-lg font-medium">Sorani Kurdish OCR</p>
                 <p class="text-sm text-zinc-500 dark:text-zinc-400">
