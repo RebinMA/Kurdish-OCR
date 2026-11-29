@@ -98,6 +98,7 @@
                 @if ($githubUrl)
                     <a href="{{ $githubUrl }}" class="underline underline-offset-2 hover:text-zinc-900 dark:hover:text-zinc-100" rel="noopener">Source on GitHub</a> ·
                 @endif
+                Made by <a href="https://github.com/RebinMA" class="underline underline-offset-2 hover:text-zinc-900 dark:hover:text-zinc-100" rel="noopener">Rebin</a> ·
                 Code licensed under Apache-2.0 · The OCR model has its own license.
             </p>
         </footer>

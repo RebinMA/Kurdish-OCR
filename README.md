@@ -44,7 +44,7 @@ Put `ckb.traineddata` in any folder, and point `OCR_TESSDATA_DIR` at that folder
 ## Setup
 
 ```bash
-git clone <this repo> sorani-ocr && cd sorani-ocr
+git clone https://github.com/RebinMA/Kurdish-OCR.git && cd Kurdish-OCR
 composer install
 npm install && npm run build
 
@@ -110,7 +110,7 @@ Every option lives in `config/ocr.php` and is read from `.env`. See `.env.exampl
 | `OCR_RATE_PER_MINUTE` | `30` | API requests per user per minute |
 | `OCR_DEMO_RATE_PER_MINUTE` | `10` | Demo requests per IP per minute |
 | `OCR_DEMO_MAX_UPLOAD_KB` | `5120` | Demo upload limit |
-| `OCR_GITHUB_URL` | *(empty)* | Repository link in the demo footer |
+| `OCR_GITHUB_URL` | this repo | Repository link in the demo footer (empty hides it) |
 
 ## API reference
 
@@ -273,6 +273,12 @@ POST /documents ──► store file ──► ProcessOcrDocument (queue "ocr")
 
 Every external program runs through Laravel's `Process` facade with an argument array, never a shell string, and with a timeout.
 
+## Author
+
+Created and maintained by **Rebin** ([@RebinMA](https://github.com/RebinMA)).
+
 ## License
 
-The code is licensed under the [Apache License 2.0](LICENSE). The `ckb.traineddata` model is distributed separately, under its own license.
+Copyright 2026 Rebin.
+
+The code is licensed under the [Apache License 2.0](LICENSE); see also [NOTICE](NOTICE). The `ckb.traineddata` model is distributed separately, under its own license.

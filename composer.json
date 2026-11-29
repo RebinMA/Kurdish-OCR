@@ -1,13 +1,24 @@
 {
     "$schema": "https://getcomposer.org/schema.json",
-    "name": "laravel/livewire-starter-kit",
+    "name": "rebinma/kurdish-ocr",
     "type": "project",
-    "description": "The official Laravel starter kit for Livewire.",
+    "description": "A REST API and web demo for Sorani Kurdish OCR, built on Laravel and Tesseract.",
     "keywords": [
-        "laravel",
-        "framework"
+        "kurdish",
+        "sorani",
+        "ocr",
+        "tesseract",
+        "laravel"
     ],
     "license": "Apache-2.0",
+    "authors": [
+        {
+            "name": "Rebin",
+            "homepage": "https://github.com/RebinMA",
+            "role": "Developer"
+        }
+    ],
+    "homepage": "https://github.com/RebinMA/Kurdish-OCR",
     "require": {
         "php": "^8.5",
         "laravel/chisel": "^0.1.0",

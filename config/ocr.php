@@ -86,6 +86,6 @@ return [
     |
     */
 
-    'github_url' => env('OCR_GITHUB_URL'),
+    'github_url' => env('OCR_GITHUB_URL', 'https://github.com/RebinMA/Kurdish-OCR'),
 
 ];
