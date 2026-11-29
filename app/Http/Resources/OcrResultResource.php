@@ -32,4 +32,12 @@ class OcrResultResource extends JsonResource
             'model_version' => $this->resource->modelVersion,
         ];
     }
+
+    /**
+     * Emit Kurdish text as readable UTF-8 instead of \u escapes.
+     */
+    public function jsonOptions(): int
+    {
+        return JSON_UNESCAPED_UNICODE;
+    }
 }

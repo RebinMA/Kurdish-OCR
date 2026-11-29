@@ -43,4 +43,12 @@ class DocumentResource extends JsonResource
             'finished_at' => $this->finished_at?->toIso8601String(),
         ];
     }
+
+    /**
+     * Emit Kurdish text as readable UTF-8 instead of \u escapes.
+     */
+    public function jsonOptions(): int
+    {
+        return JSON_UNESCAPED_UNICODE;
+    }
 }

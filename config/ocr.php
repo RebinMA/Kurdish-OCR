@@ -64,4 +64,15 @@ return [
 
     'demo_max_upload_kb' => (int) env('OCR_DEMO_MAX_UPLOAD_KB', 5120),
 
+    /*
+    |--------------------------------------------------------------------------
+    | Web Demo
+    |--------------------------------------------------------------------------
+    |
+    | The source repository linked from the demo page footer (hidden when empty).
+    |
+    */
+
+    'github_url' => env('OCR_GITHUB_URL'),
+
 ];
