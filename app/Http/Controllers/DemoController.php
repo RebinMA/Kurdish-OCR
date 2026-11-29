@@ -23,6 +23,8 @@ class DemoController extends Controller
             'maxUploadKb' => (int) config('ocr.demo_max_upload_kb'),
             'modelVersion' => (string) config('ocr.model_version'),
             'githubUrl' => config('ocr.github_url'),
+            'canonicalUrl' => SeoController::absoluteUrl(),
+            'shareImageUrl' => SeoController::absoluteUrl('og-image.png'),
         ]);
     }
 

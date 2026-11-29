@@ -1,0 +1,62 @@
+<?php
+
+beforeEach(function () {
+    config(['app.url' => 'https://ocr.example.test']);
+});
+
+it('points the canonical URL and share image at APP_URL, whatever host the request used', function () {
+    $this->get('http://other-host.test/')
+        ->assertOk()
+        ->assertSee('<link rel="canonical" href="https://ocr.example.test/">', escape: false)
+        ->assertSee('<meta property="og:image" content="https://ocr.example.test/og-image.png">', escape: false)
+        ->assertSee('<meta name="robots" content="index, follow, max-image-preview:large">', escape: false);
+});
+
+it('embeds valid WebApplication structured data', function () {
+    $html = $this->get(route('home'))->assertOk()->getContent();
+
+    preg_match('#<script type="application/ld\+json">(.+?)</script>#s', (string) $html, $matches);
+    $data = json_decode($matches[1] ?? '', true, flags: JSON_THROW_ON_ERROR);
+
+    expect($data)
+        ->{'@type'}->toBe('WebApplication')
+        ->url->toBe('https://ocr.example.test/')
+        ->alternateName->toContain('ناسینەوەی دەقی کوردی');
+});
+
+it('serves robots.txt that keeps crawlers out of private areas and links the sitemap', function () {
+    $this->get('/robots.txt')
+        ->assertOk()
+        ->assertHeader('Content-Type', 'text/plain; charset=UTF-8')
+        ->assertSee('Disallow: /api/')
+        ->assertSee('Disallow: /login')
+        ->assertSee('Sitemap: https://ocr.example.test/sitemap.xml')
+        ->assertDontSee('Disallow: /'."\n");
+});
+
+it('lists the home page in sitemap.xml', function () {
+    $this->get('/sitemap.xml')
+        ->assertOk()
+        ->assertHeader('Content-Type', 'application/xml; charset=UTF-8')
+        ->assertSee('<loc>https://ocr.example.test/</loc>', escape: false);
+});
+
+it('keeps account pages out of search results', function () {
+    $this->get(route('login'))
+        ->assertOk()
+        ->assertSee('<meta name="robots" content="noindex, nofollow" />', escape: false);
+});
+
+it('builds HTTPS links behind a trusted reverse proxy', function () {
+    config(['trustedproxy.proxies' => '*']);
+
+    $this->get('http://ocr.example.test/', ['X-Forwarded-Proto' => 'https', 'X-Forwarded-Port' => '443'])
+        ->assertOk()
+        ->assertSee('action="https://ocr.example.test/demo/ocr"', escape: false);
+});
+
+it('ignores forwarded headers when no proxy is trusted', function () {
+    $this->get('http://ocr.example.test/', ['X-Forwarded-Proto' => 'https'])
+        ->assertOk()
+        ->assertSee('action="http://ocr.example.test/demo/ocr"', escape: false);
+});

@@ -1,16 +1,58 @@
+@php
+    $pageTitle = 'Kurdish OCR: Sorani Image to Text, Free | ناسینەوەی دەقی کوردی';
+    $pageDescription = 'Free OCR for Sorani Kurdish. Turn photos, scans and screenshots of Kurdish text into editable Unicode text in seconds. No sign-up. وێنە بکە بە دەقی کوردی.';
+    $structuredData = [
+        '@context' => 'https://schema.org',
+        '@type' => 'WebApplication',
+        'name' => 'Kurdish OCR',
+        'alternateName' => ['ناسینەوەی دەقی کوردی', 'Sorani Kurdish OCR'],
+        'url' => $canonicalUrl,
+        'description' => $pageDescription,
+        'applicationCategory' => 'UtilitiesApplication',
+        'operatingSystem' => 'Any',
+        'browserRequirements' => 'Requires JavaScript',
+        'inLanguage' => ['ckb', 'en'],
+        'isAccessibleForFree' => true,
+        'offers' => ['@type' => 'Offer', 'price' => '0', 'priceCurrency' => 'USD'],
+        'image' => $shareImageUrl,
+        'author' => ['@type' => 'Person', 'name' => 'Rebin', 'url' => 'https://github.com/RebinMA'],
+    ];
+@endphp
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+<html lang="en" dir="ltr">
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="csrf-token" content="{{ csrf_token() }}">
 
-        <title>Sorani Kurdish OCR — {{ config('app.name') }}</title>
-        <meta name="description" content="Turn images of Sorani Kurdish text into editable text.">
+        <title>{{ $pageTitle }}</title>
+        <meta name="description" content="{{ $pageDescription }}">
+        <meta name="robots" content="index, follow, max-image-preview:large">
+        <link rel="canonical" href="{{ $canonicalUrl }}">
 
+        <meta property="og:type" content="website">
+        <meta property="og:site_name" content="Kurdish OCR">
+        <meta property="og:title" content="{{ $pageTitle }}">
+        <meta property="og:description" content="{{ $pageDescription }}">
+        <meta property="og:url" content="{{ $canonicalUrl }}">
+        <meta property="og:image" content="{{ $shareImageUrl }}">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+        <meta property="og:image:alt" content="Kurdish OCR: ناسینەوەی دەقی کوردی, Sorani Kurdish image to text">
+        <meta property="og:locale" content="en_US">
+        <meta name="twitter:card" content="summary_large_image">
+        <meta name="twitter:title" content="{{ $pageTitle }}">
+        <meta name="twitter:description" content="{{ $pageDescription }}">
+        <meta name="twitter:image" content="{{ $shareImageUrl }}">
+
+        <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
+        <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
         <link rel="icon" href="/favicon.ico" sizes="any">
         <link rel="icon" href="/favicon.svg" type="image/svg+xml">
         <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+        <link rel="manifest" href="/site.webmanifest">
+
+        <script type="application/ld+json">@json($structuredData, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG)</script>
 
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -23,10 +65,12 @@
         <main class="mx-auto flex max-w-3xl flex-col gap-8 px-4 py-10 sm:py-16">
             <header class="space-y-2 text-center">
                 <x-app-logo-icon class="mx-auto h-16 w-auto" aria-hidden="true" />
-                <h1 class="font-naskh text-4xl font-semibold leading-relaxed" dir="rtl" lang="ckb">ناسینەوەی دەقی کوردی</h1>
-                <p class="text-lg font-medium">Sorani Kurdish OCR</p>
+                <h1 class="space-y-1">
+                    <span class="block font-naskh text-4xl font-semibold leading-relaxed" dir="rtl" lang="ckb">ناسینەوەی دەقی کوردی</span>
+                    <span class="block text-lg font-medium">Sorani Kurdish OCR: image to text</span>
+                </h1>
                 <p class="text-sm text-zinc-500 dark:text-zinc-400">
-                    Drop, pick or paste an image of Sorani text. You get editable Unicode text back.
+                    Drop, pick or paste an image of Sorani Kurdish text. You get editable Unicode text back, free and without signing up.
                 </p>
             </header>
 
@@ -90,6 +134,68 @@
                 <p class="text-sm text-zinc-500 dark:text-zinc-400">
                     <span id="duration"></span> · Model <span id="model-version">{{ $modelVersion }}</span>
                 </p>
+            </section>
+
+            <section aria-labelledby="about-heading" class="space-y-4 border-t border-zinc-200 pt-8 dark:border-zinc-800">
+                <h2 id="about-heading" class="text-xl font-semibold">Free OCR for Sorani Kurdish</h2>
+                <p class="leading-relaxed text-zinc-700 dark:text-zinc-300">
+                    Kurdish OCR turns photos, scans and screenshots of Sorani (Central Kurdish) text into editable Unicode text
+                    that you can copy, search and edit. It uses Tesseract 5 with a model trained for Sorani, and it cleans up the
+                    output so that Arabic look-alike letters such as <span lang="ar">ي</span> and <span lang="ar">ك</span>
+                    become the Kurdish <span lang="ckb">ی</span> and <span lang="ckb">ک</span>.
+                </p>
+                <p class="font-naskh text-xl leading-loose text-zinc-700 dark:text-zinc-300" dir="rtl" lang="ckb">
+                    ئەم ئامرازە وێنەی دەقی کوردیی سۆرانی دەگۆڕێت بۆ دەقی یونیکۆد کە دەتوانیت کۆپی و دەستکاریی بکەیت.
+                    وێنەیەک هەڵبژێرە، ڕایبکێشە ناو چوارچێوەکە یان پەیستی بکە، و لە چەند چرکەیەکدا دەقەکە وەربگرە.
+                    بەخۆڕاییە، پێویستی بە خۆتۆمارکردن نییە، و وێنەکان دوای ناسینەوە یەکسەر دەسڕدرێنەوە.
+                </p>
+            </section>
+
+            <section aria-labelledby="how-heading" class="space-y-4">
+                <h2 id="how-heading" class="text-xl font-semibold">How it works</h2>
+                <ol class="list-decimal space-y-2 ps-5 leading-relaxed text-zinc-700 dark:text-zinc-300">
+                    <li>Choose an image, drop it on the box above, or paste a screenshot.</li>
+                    <li>Pick the layout: <strong>Single line</strong> for one line of text, <strong>Paragraph</strong> for a block, or <strong>Full page</strong> for a whole page with columns or headings.</li>
+                    <li>Press <strong>Run OCR</strong>, then copy the text or download it as a <code>.txt</code> file.</li>
+                </ol>
+            </section>
+
+            <section aria-labelledby="faq-heading" class="space-y-4">
+                <h2 id="faq-heading" class="text-xl font-semibold">Frequently asked questions</h2>
+                <div class="divide-y divide-zinc-200 rounded-2xl border border-zinc-200 bg-white dark:divide-zinc-800 dark:border-zinc-800 dark:bg-zinc-900">
+                    @foreach ([
+                        'Which Kurdish does it read?' => 'Sorani (Central Kurdish), written in the Arabic-based Kurdish alphabet, as used in the Kurdistan Region of Iraq and in Iran. Kurmanji in the Latin alphabet is not supported yet.',
+                        'Is it free? Do I need an account?' => 'It is free, and there is nothing to sign up for. Just upload an image.',
+                        'What happens to my images?' => 'Your image is read, recognized and deleted right away. Neither the image nor the recognized text is stored; only basic usage statistics (the time, processing time and IP address) are kept.',
+                        'Which files can I upload?' => 'PNG, JPG, WebP, TIFF and BMP images, up to '.number_format($maxUploadKb / 1024, 0).' MB. PDF files are not supported on this page.',
+                        'How do I get the best results?' => 'Use a sharp, straight and well-lit image, crop it to the text, and pick the layout that matches it. Printed text works much better than handwriting.',
+                    ] as $question => $answer)
+                        <details class="group p-4 sm:px-5">
+                            <summary class="cursor-pointer list-none font-medium marker:hidden">
+                                <span class="flex items-center justify-between gap-4">
+                                    {{ $question }}
+                                    <span class="text-zinc-400 transition group-open:rotate-45" aria-hidden="true">+</span>
+                                </span>
+                            </summary>
+                            <p class="mt-2 leading-relaxed text-zinc-600 dark:text-zinc-400">{{ $answer }}</p>
+                        </details>
+                    @endforeach
+                    <details class="group p-4 sm:px-5">
+                        <summary class="cursor-pointer list-none font-medium marker:hidden">
+                            <span class="flex items-center justify-between gap-4">
+                                Is it open source?
+                                <span class="text-zinc-400 transition group-open:rotate-45" aria-hidden="true">+</span>
+                            </span>
+                        </summary>
+                        <p class="mt-2 leading-relaxed text-zinc-600 dark:text-zinc-400">
+                            Yes. The code is licensed under Apache-2.0.
+                            @if ($githubUrl)
+                                The source is <a href="{{ $githubUrl }}" class="underline underline-offset-2" rel="noopener">on GitHub</a>.
+                            @endif
+                            The OCR model is distributed separately, under its own license.
+                        </p>
+                    </details>
+                </div>
             </section>
         </main>
 
