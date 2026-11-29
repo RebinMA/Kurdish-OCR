@@ -22,9 +22,14 @@ jobs:
       - name: Setup PHP
         uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2
         with:
-          php-version: '8.4'
+          php-version: '8.5'
+          extensions: intl, gd, pdo_sqlite
           tools: composer:v2
           coverage: none
+
+      # The ckb model is not in the repo, so the "tesseract" test group skips itself.
+      - name: Install Tesseract and Poppler
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends tesseract-ocr poppler-utils
 
       - name: Setup Node
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
