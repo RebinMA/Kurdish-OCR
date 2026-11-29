@@ -9,10 +9,16 @@ return [
     |
     | The Tesseract binary, the folder that holds the trained model, and the
     | language passed to "-l". A null tessdata dir uses Tesseract's default.
+    | Use absolute binary paths when PHP runs under a web server (PHP-FPM,
+    | Herd, Valet), whose PATH usually doesn't include /opt/homebrew/bin.
     |
     */
 
     'tesseract_binary' => env('OCR_TESSERACT_BINARY', 'tesseract'),
+
+    'pdfinfo_binary' => env('OCR_PDFINFO_BINARY', 'pdfinfo'),
+
+    'pdftoppm_binary' => env('OCR_PDFTOPPM_BINARY', 'pdftoppm'),
 
     'tessdata_dir' => env('OCR_TESSDATA_DIR'),
 

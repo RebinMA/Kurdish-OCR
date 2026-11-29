@@ -92,7 +92,9 @@ Every option lives in `config/ocr.php` and is read from `.env`. See `.env.exampl
 
 | Key | Default | Meaning |
 |---|---|---|
-| `OCR_TESSERACT_BINARY` | `tesseract` | Path to the binary |
+| `OCR_TESSERACT_BINARY` | `tesseract` | Path to the binary. Use an absolute path under Herd, Valet or PHP-FPM, whose `PATH` usually lacks Homebrew. |
+| `OCR_PDFINFO_BINARY` | `pdfinfo` | Path to poppler's `pdfinfo` (same advice) |
+| `OCR_PDFTOPPM_BINARY` | `pdftoppm` | Path to poppler's `pdftoppm` (same advice) |
 | `OCR_TESSDATA_DIR` | *(empty)* | Folder holding `ckb.traineddata` |
 | `OCR_LANG` | `ckb` | Tesseract language |
 | `OCR_MODEL_VERSION` | `ckb-v1.0` | Returned in every response |

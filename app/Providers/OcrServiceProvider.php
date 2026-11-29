@@ -35,6 +35,8 @@ class OcrServiceProvider extends ServiceProvider
             dpi: (int) config('ocr.pdf_dpi'),
             maxPages: (int) config('ocr.max_pdf_pages'),
             timeoutPerPage: (int) config('ocr.timeout'),
+            pdfinfoBinary: (string) config('ocr.pdfinfo_binary'),
+            pdftoppmBinary: (string) config('ocr.pdftoppm_binary'),
         ));
     }
 
