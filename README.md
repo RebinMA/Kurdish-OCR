@@ -302,7 +302,7 @@ Every external program runs through Laravel's `Process` facade with an argument 
 
 ```bibtex
 @software{kurdish_ocr_2026,
-  author  = {<FAMILY_NAME>, Rebin},
+  author  = {Ahmed, Rebin M.},
   title   = {Kurdish OCR: A REST API and Web Demo for Sorani Kurdish Text Recognition},
   year    = {2026},
   version = {1.0.0},
