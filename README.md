@@ -229,7 +229,7 @@ cp /path/to/ckb.traineddata models/
 docker compose up --build
 ```
 
-- `app` serves on port **8000** and runs migrations on start.
+- `app` serves on **127.0.0.1:8000** (localhost only) and runs migrations on start. Put nginx or Caddy in front of it for HTTPS.
 - `queue` runs `php artisan queue:work --queue=ocr`.
 - `scheduler` runs `php artisan schedule:work` (daily pruning).
 
