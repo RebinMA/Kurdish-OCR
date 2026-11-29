@@ -3,9 +3,12 @@
 namespace App\Providers;
 
 use App\Contracts\OcrEngine;
+use App\Jobs\ProcessOcrDocument;
 use App\Ocr\ImagePreprocessor;
+use App\Ocr\PdfRasterizer;
 use App\Ocr\TesseractEngine;
 use Illuminate\Contracts\Foundation\Application;
+use Illuminate\Support\Facades\Queue;
 use Illuminate\Support\ServiceProvider;
 
 class OcrServiceProvider extends ServiceProvider
@@ -26,5 +29,19 @@ class OcrServiceProvider extends ServiceProvider
         $this->app->bind(ImagePreprocessor::class, fn (): ImagePreprocessor => new ImagePreprocessor(
             storage_path('app/private/tmp'),
         ));
+
+        $this->app->bind(PdfRasterizer::class, fn (): PdfRasterizer => new PdfRasterizer(
+            dpi: (int) config('ocr.pdf_dpi'),
+            maxPages: (int) config('ocr.max_pdf_pages'),
+            timeoutPerPage: (int) config('ocr.timeout'),
+        ));
+    }
+
+    /**
+     * Send document jobs to the dedicated "ocr" queue.
+     */
+    public function boot(): void
+    {
+        Queue::route(ProcessOcrDocument::class, 'ocr');
     }
 }
