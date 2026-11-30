@@ -8,6 +8,7 @@ export default defineConfig({
         laravel({
             input: [
                 'resources/css/app.css',
+                'resources/css/demo.css',
                 'resources/js/app.js',
                 'resources/js/passkeys.js',
                 'resources/js/demo.js',
@@ -16,6 +17,10 @@ export default defineConfig({
             fonts: [
                 bunny('Instrument Sans', {
                     weights: [400, 500, 600],
+                }),
+                bunny('Noto Naskh Arabic', {
+                    weights: [400, 600],
+                    subsets: ['arabic'],
                 }),
             ],
         }),

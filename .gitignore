@@ -44,3 +44,5 @@ yarn-error.log
 /models/*
 !/models/.gitkeep
 /OCR_API_SPEC.md
+
+/SEO_FOR_KURDISH_OCR.md

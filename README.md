@@ -296,6 +296,10 @@ POST /documents ──► store file ──► ProcessOcrDocument (queue "ocr")
 
 Every external program runs through Laravel's `Process` facade with an argument array, never a shell string, and with a timeout.
 
+## Related projects
+
+- [Kurdish handwriting recognition](https://hcr.rebin.info): write Sorani letters with your finger, a pen or the mouse and turn them into text, right in your browser.
+
 ## Citation
 
 > If you use this project in research, please cite it. GitHub's "Cite this repository" button gives APA and BibTeX from [`CITATION.cff`](CITATION.cff).

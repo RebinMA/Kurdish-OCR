@@ -16,6 +16,7 @@ class SeoController extends Controller
             'Disallow: /api/',
             'Disallow: /demo/',
             'Disallow: /login',
+            'Disallow: /register',
             'Disallow: /forgot-password',
             'Disallow: /reset-password',
             'Disallow: /dashboard',

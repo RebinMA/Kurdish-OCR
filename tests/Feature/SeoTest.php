@@ -30,6 +30,7 @@ it('serves robots.txt that keeps crawlers out of private areas and links the sit
         ->assertHeader('Content-Type', 'text/plain; charset=UTF-8')
         ->assertSee('Disallow: /api/')
         ->assertSee('Disallow: /login')
+        ->assertSee('Disallow: /register')
         ->assertSee('Sitemap: https://ocr.example.test/sitemap.xml')
         ->assertDontSee('Disallow: /'."\n");
 });
@@ -59,4 +60,20 @@ it('ignores forwarded headers when no proxy is trusted', function () {
     $this->get('http://ocr.example.test/', ['X-Forwarded-Proto' => 'https'])
         ->assertOk()
         ->assertSee('action="http://ocr.example.test/demo/ocr"', escape: false);
+});
+
+it('shows a large Twitter card', function () {
+    $this->get(route('home'))
+        ->assertOk()
+        ->assertSee('<meta name="twitter:card" content="summary_large_image">', escape: false);
+});
+
+it('links to Kurdish handwriting recognition', function () {
+    $this->get(route('home'))
+        ->assertOk()
+        ->assertSee('href="https://hcr.rebin.info"', escape: false);
+});
+
+it('ships the 1200x630 share image', function () {
+    expect(array_slice((array) getimagesize(public_path('og-image.png')), 0, 2))->toBe([1200, 630]);
 });

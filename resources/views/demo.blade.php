@@ -54,12 +54,8 @@
 
         <script type="application/ld+json">@json($structuredData, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG)</script>
 
-        <link rel="preconnect" href="https://fonts.googleapis.com">
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;600&display=swap">
-
         @fonts
-        @vite(['resources/css/app.css', 'resources/js/demo.js'])
+        @vite(['resources/css/demo.css', 'resources/js/demo.js'])
     </head>
     <body class="min-h-screen bg-zinc-50 font-sans text-zinc-900 antialiased dark:bg-zinc-950 dark:text-zinc-100">
         <main class="mx-auto flex max-w-3xl flex-col gap-8 px-4 py-10 sm:py-16">
@@ -144,6 +140,10 @@
                     output so that Arabic look-alike letters such as <span lang="ar">ي</span> and <span lang="ar">ك</span>
                     become the Kurdish <span lang="ckb">ی</span> and <span lang="ckb">ک</span>.
                 </p>
+                <p class="leading-relaxed text-zinc-700 dark:text-zinc-300">
+                    For handwriting, try <a href="https://hcr.rebin.info" class="font-medium underline underline-offset-2">Kurdish handwriting recognition</a>:
+                    write Sorani letters with your finger, a pen or the mouse and turn them into text, right in your browser.
+                </p>
                 <p class="font-naskh text-xl leading-loose text-zinc-700 dark:text-zinc-300" dir="rtl" lang="ckb">
                     ئەم ئامرازە وێنەی دەقی کوردیی سۆرانی دەگۆڕێت بۆ دەقی یونیکۆد کە دەتوانیت کۆپی و دەستکاریی بکەیت.
                     وێنەیەک هەڵبژێرە، ڕایبکێشە ناو چوارچێوەکە یان پەیستی بکە، و لە چەند چرکەیەکدا دەقەکە وەربگرە.
@@ -206,7 +206,8 @@
                     <a href="{{ $githubUrl }}" class="underline underline-offset-2 hover:text-zinc-900 dark:hover:text-zinc-100" rel="noopener">Source on GitHub</a> ·
                 @endif
                 Made by <a href="https://github.com/RebinMA" class="underline underline-offset-2 hover:text-zinc-900 dark:hover:text-zinc-100" rel="noopener">Rebin</a> ·
-                Code licensed under Apache-2.0 · The OCR model has its own license.
+                Also by Rebin: <a href="https://hcr.rebin.info" class="underline underline-offset-2 hover:text-zinc-900 dark:hover:text-zinc-100">Kurdish handwriting recognition</a> ·
+                Code licensed under <span class="whitespace-nowrap">Apache-2.0</span> · The OCR model has its own license.
             </p>
         </footer>
     </body>
