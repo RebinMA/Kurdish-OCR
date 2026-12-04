@@ -51,6 +51,9 @@ it('averages word confidence from a second TSV pass and keeps the text pass outp
 
     expect(trim($result->text))->toBe('کوێ بەرم')
         ->and($result->confidence)->toBe(85.3);
+    Process::assertRan(fn (PendingProcess $process) => $process->command === [
+        'tesseract', '/tmp/a.png', 'stdout', '-l', 'ckb', '--psm', '6', '-c', 'tessedit_create_tsv=1',
+    ]);
 });
 
 it('throws a safe message when the language is missing', function () {

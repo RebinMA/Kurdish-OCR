@@ -30,7 +30,7 @@ class TesseractEngine implements OcrEngine
         $text = $this->run($command)->output();
 
         $confidence = $options->withConfidence
-            ? $this->averageConfidence($this->run([...$command, 'tsv'])->output())
+            ? $this->averageConfidence($this->run([...$command, '-c', 'tessedit_create_tsv=1'])->output())
             : null;
 
         return new OcrResult(
@@ -71,7 +71,8 @@ class TesseractEngine implements OcrEngine
     }
 
     /**
-     * The recognition command for the text pass. The TSV pass appends "tsv".
+     * The recognition command for the text pass. The TSV pass appends "-c tessedit_create_tsv=1"
+     * rather than the "tsv" config name, because a tessdata dir holding only the model has no configs/ folder.
      *
      * @return list<string>
      */
