@@ -36,7 +36,7 @@ return [
 
     'lang' => env('OCR_LANG', 'ckb'),
 
-    'model_version' => env('OCR_MODEL_VERSION', 'ckb-v1.0'),
+    'model_version' => env('OCR_MODEL_VERSION', 'ckb-v1.1'),
 
     /*
     |--------------------------------------------------------------------------

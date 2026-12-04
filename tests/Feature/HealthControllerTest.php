@@ -10,7 +10,7 @@ it('reports ok when the language is installed', function () {
             'tesseract' => '5.5.1',
             'language' => 'ckb',
             'language_available' => true,
-            'model_version' => 'ckb-v1.0',
+            'model_version' => 'ckb-v1.1',
         ]]);
 });
 

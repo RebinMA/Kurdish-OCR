@@ -24,6 +24,21 @@ it('embeds valid WebApplication structured data', function () {
         ->alternateName->toContain('ناسینەوەی دەقی کوردی');
 });
 
+it('embeds FAQPage structured data for the accuracy and fonts questions', function () {
+    $html = (string) $this->get(route('home'))->assertOk()->getContent();
+
+    preg_match_all('#<script type="application/ld\+json">(.+?)</script>#s', $html, $matches);
+    $blocks = array_map(fn (string $json): array => json_decode($json, true, flags: JSON_THROW_ON_ERROR), $matches[1]);
+    $faq = array_values(array_filter($blocks, fn (array $block): bool => $block['@type'] === 'FAQPage'))[0] ?? null;
+
+    expect($faq)->not->toBeNull()
+        ->and(array_column($faq['mainEntity'], 'name'))->toBe(['How accurate is it?', 'Which fonts was it trained on?'])
+        ->and($faq['mainEntity'][0]['acceptedAnswer']['text'])->toContain('about 92% of characters correctly')
+        ->and($faq['mainEntity'][1]['acceptedAnswer']['text'])->toStartWith('The current model was trained on 95 Kurdish and Arabic-script fonts, including:')
+        ->toContain('Unikurd (32)')
+        ->not->toContain('Chimen');
+});
+
 it('serves robots.txt that keeps crawlers out of private areas and links the sitemap', function () {
     $this->get('/robots.txt')
         ->assertOk()

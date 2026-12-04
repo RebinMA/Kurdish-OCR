@@ -88,7 +88,7 @@ it('returns the recognized text and records usage', function () {
         ->assertJsonPath('data.text', 'خەیاڵی ئەم ژینە')
         ->assertJsonPath('data.mode', 'line')
         ->assertJsonPath('data.confidence', null)
-        ->assertJsonPath('data.model_version', 'ckb-v1.0')
+        ->assertJsonPath('data.model_version', 'ckb-v1.1')
         ->assertJsonStructure(['data' => ['text', 'mode', 'confidence', 'duration_ms', 'model_version']]);
 
     expect($engine->calls)->toHaveCount(1)

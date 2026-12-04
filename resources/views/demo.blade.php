@@ -17,6 +17,36 @@
         'image' => $shareImageUrl,
         'author' => ['@type' => 'Person', 'name' => 'Rebin', 'url' => 'https://github.com/RebinMA'],
     ];
+    $accuracyAnswer = 'In a test with 300 Sorani sentences it had never seen, each printed in 95 common Kurdish fonts, the current model (ckb-v1.1) read about 92% of characters correctly on average, against about 82% for the previous version. More than half of the fonts have an error rate under 5%, and popular fonts such as Rudaw, Unikurd Jino, Banan and Unikurd Goran are under 2%. These were clean, computer-made images: real photos and scans are usually harder, and very decorative or Nastaliq fonts are still weak.';
+    $fontsIntro = 'The current model was trained on 95 Kurdish and Arabic-script fonts, including:';
+    $fontsOutro = 'Text in other fonts usually works too if the letter shapes are similar. Handwriting and very decorative fonts are much harder.';
+    $fontGroups = [
+        'Unikurd (32)' => 'Chimen, Digital, Ezmer, Goran, Hana, Hejar, Hemen, Hiwa, Jino, Kale, Kawe, Koch, Magroon, Mestan, Nali, Naske, Penos, Peshiw, Qandil, Rawanduz, Reyhan, Roonak, Seyran, Shilan, Siber, Tewar, Tishk, Web, Xani, Xatoon, Xezal, Yadgar',
+        'News and media (8)' => 'Kurdistan 24 (Bold, Light), Rudaw (Regular, Bold), NRT (Regular, Bold), Speda (Regular, Bold)',
+        'UniMahan (8)' => 'Baxan, Bilal, Nurhan, Rebin, Rozhnama, Saria, Shahen, Sherwan',
+        'UniQAIDAR (5)' => 'BiLaL 003, BiLaL 005, Hewal 029, Soz 001, Soz 010',
+        'UniSalar (3)' => 'F 053, F 220, F 233',
+        'Peshang Des (5)' => '1, 2, 3, 4, 5',
+        'Nizar (9)' => 'Aldhabi, Afsane, AlHurra, Koufiya (Regular, Bold), Nastaliq Kurdish, OldType, Ruqaa (Regular, Bold)',
+        'Other Kurdish fonts (12)' => 'Shasenem (Kurd, Serder, Wefayi), Sarchia (Iraq, Banoka), HS Al Basim (A, B), Banan (Regular, Italic), SiRWAN, Ubuntu Kurdish, zKurd Ali',
+        'General Arabic-script fonts (13)' => 'Noto Naskh Arabic UI (Regular, Bold), Amiri (Regular, Bold), Scheherazade (Regular, Bold), Lateef, Mirza, Adobe Arabic, IRANBlack, Arial, Times New Roman, Microsoft Sans Serif',
+    ];
+    $faqData = [
+        '@context' => 'https://schema.org',
+        '@type' => 'FAQPage',
+        'mainEntity' => [
+            [
+                '@type' => 'Question',
+                'name' => 'How accurate is it?',
+                'acceptedAnswer' => ['@type' => 'Answer', 'text' => $accuracyAnswer],
+            ],
+            [
+                '@type' => 'Question',
+                'name' => 'Which fonts was it trained on?',
+                'acceptedAnswer' => ['@type' => 'Answer', 'text' => $fontsIntro.' '.implode(', ', array_keys($fontGroups)).'.'],
+            ],
+        ],
+    ];
 @endphp
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
@@ -53,6 +83,7 @@
         <link rel="manifest" href="/site.webmanifest?v=2">
 
         <script type="application/ld+json">@json($structuredData, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG)</script>
+        <script type="application/ld+json">@json($faqData, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG)</script>
 
         @fonts
         @vite(['resources/css/demo.css', 'resources/js/demo.js'])
@@ -136,7 +167,7 @@
                 <h2 id="about-heading" class="text-xl font-semibold">Free OCR for Sorani Kurdish</h2>
                 <p class="leading-relaxed text-zinc-700 dark:text-zinc-300">
                     Kurdish OCR turns photos, scans and screenshots of Sorani (Central Kurdish) text into editable Unicode text
-                    that you can copy, search and edit. It uses Tesseract 5 with a model trained for Sorani, and it cleans up the
+                    that you can copy, search and edit. It uses Tesseract 5 with a model trained for Sorani, fine-tuned on 95 Kurdish fonts, and it cleans up the
                     output so that Arabic look-alike letters such as <span lang="ar">ي</span> and <span lang="ar">ك</span>
                     become the Kurdish <span lang="ckb">ی</span> and <span lang="ckb">ک</span>.
                 </p>
@@ -165,6 +196,7 @@
                 <div class="divide-y divide-zinc-200 rounded-2xl border border-zinc-200 bg-white dark:divide-zinc-800 dark:border-zinc-800 dark:bg-zinc-900">
                     @foreach ([
                         'Which Kurdish does it read?' => 'Sorani (Central Kurdish), written in the Arabic-based Kurdish alphabet, as used in the Kurdistan Region of Iraq and in Iran. Kurmanji in the Latin alphabet is not supported yet.',
+                        'How accurate is it?' => $accuracyAnswer,
                         'Is it free? Do I need an account?' => 'It is free, and there is nothing to sign up for. Just upload an image.',
                         'What happens to my images?' => 'Your image is read, recognized and deleted right away. Neither the image nor the recognized text is stored; only basic usage statistics (the time, processing time and IP address) are kept.',
                         'Which files can I upload?' => 'PNG, JPG, WebP, TIFF and BMP images, up to '.number_format($maxUploadKb / 1024, 0).' MB. PDF files are not supported on this page.',
@@ -180,6 +212,21 @@
                             <p class="mt-2 leading-relaxed text-zinc-600 dark:text-zinc-400">{{ $answer }}</p>
                         </details>
                     @endforeach
+                    <details class="group p-4 sm:px-5">
+                        <summary class="cursor-pointer list-none font-medium marker:hidden">
+                            <span class="flex items-center justify-between gap-4">
+                                Which fonts was it trained on?
+                                <span class="text-zinc-400 transition group-open:rotate-45" aria-hidden="true">+</span>
+                            </span>
+                        </summary>
+                        <p class="mt-2 leading-relaxed text-zinc-600 dark:text-zinc-400">{{ $fontsIntro }}</p>
+                        <ul class="mt-2 space-y-1 leading-relaxed text-zinc-600 dark:text-zinc-400">
+                            @foreach ($fontGroups as $group => $fonts)
+                                <li><span class="font-medium text-zinc-700 dark:text-zinc-300">{{ $group }}:</span> {{ $fonts }}</li>
+                            @endforeach
+                        </ul>
+                        <p class="mt-2 leading-relaxed text-zinc-600 dark:text-zinc-400">{{ $fontsOutro }}</p>
+                    </details>
                     <details class="group p-4 sm:px-5">
                         <summary class="cursor-pointer list-none font-medium marker:hidden">
                             <span class="flex items-center justify-between gap-4">

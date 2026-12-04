@@ -42,7 +42,24 @@ A REST API and a small public web demo that turn images and PDFs of **Sorani Kur
 
 ## The model
 
-The demo runs the custom-trained Sorani model `ckb-v1.0`.
+The demo runs the custom-trained Sorani model `ckb-v1.1`.
+
+**Accuracy.** `ckb-v1.1` was tested on 300 Sorani sentences it never saw in training, each rendered in all 95 fonts it was trained on. Its average character error rate is 8.3%, against 17.8% for `ckb-v1.0`; for the median font it is 4.8%, against 9.9%. All 95 fonts improved. These test images are clean and computer-generated: real photos and scans are usually harder, and a test on real scans is in progress.
+
+<details>
+<summary>Fonts trained on (95)</summary>
+
+- **Unikurd (32):** Chimen, Digital, Ezmer, Goran, Hana, Hejar, Hemen, Hiwa, Jino, Kale, Kawe, Koch, Magroon, Mestan, Nali, Naske, Penos, Peshiw, Qandil, Rawanduz, Reyhan, Roonak, Seyran, Shilan, Siber, Tewar, Tishk, Web, Xani, Xatoon, Xezal, Yadgar
+- **News and media (8):** Kurdistan 24 (Bold, Light), Rudaw (Regular, Bold), NRT (Regular, Bold), Speda (Regular, Bold)
+- **UniMahan (8):** Baxan, Bilal, Nurhan, Rebin, Rozhnama, Saria, Shahen, Sherwan
+- **UniQAIDAR (5):** BiLaL 003, BiLaL 005, Hewal 029, Soz 001, Soz 010
+- **UniSalar (3):** F 053, F 220, F 233
+- **Peshang Des (5):** 1, 2, 3, 4, 5
+- **Nizar (9):** Aldhabi, Afsane, AlHurra, Koufiya (Regular, Bold), Nastaliq Kurdish, OldType, Ruqaa (Regular, Bold)
+- **Other Kurdish fonts (12):** Shasenem (Kurd, Serder, Wefayi), Sarchia (Iraq, Banoka), HS Al Basim (A, B), Banan (Regular, Italic), SiRWAN, Ubuntu Kurdish, zKurd Ali
+- **General Arabic-script fonts (13):** Noto Naskh Arabic UI (Regular, Bold), Amiri (Regular, Bold), Scheherazade (Regular, Bold), Lateef, Mirza, Adobe Arabic, IRANBlack, Arial, Times New Roman, Microsoft Sans Serif
+
+</details>
 
 The model file is **not** in this repository. It will be published separately, under its own license, together with evaluation results. Until then, try it in the [live demo](https://ocr.rebin.info). To be notified when it's released, watch this repository's releases.
 
@@ -105,7 +122,7 @@ Every option lives in `config/ocr.php` and is read from `.env`. See `.env.exampl
 | `OCR_PDFTOPPM_BINARY` | `pdftoppm` | Path to poppler's `pdftoppm` (same advice) |
 | `OCR_TESSDATA_DIR` | *(empty)* | Folder holding `ckb.traineddata` |
 | `OCR_LANG` | `ckb` | Tesseract language |
-| `OCR_MODEL_VERSION` | `ckb-v1.0` | Returned in every response |
+| `OCR_MODEL_VERSION` | `ckb-v1.1` | Returned in every response |
 | `OCR_DEFAULT_MODE` | `block` | `line` (PSM 7), `block` (PSM 6), `page` (PSM 3) |
 | `OCR_TIMEOUT` | `60` | Seconds per Tesseract call |
 | `OCR_PRESERVE_INTERWORD_SPACES` | `false` | Pass `-c preserve_interword_spaces=1`. Off by default, because with this model it drops real spaces between RTL words. |
@@ -138,7 +155,7 @@ curl $API/health
 ```
 
 ```json
-{ "data": { "status": "ok", "tesseract": "5.5.4", "language": "ckb", "language_available": true, "model_version": "ckb-v1.0" } }
+{ "data": { "status": "ok", "tesseract": "5.5.4", "language": "ckb", "language_available": true, "model_version": "ckb-v1.1" } }
 ```
 
 Returns **503** with `"status": "degraded"` when the language isn't installed. The result is cached for 5 minutes.
@@ -159,7 +176,7 @@ curl -H "Authorization: Bearer $TOKEN" -H "Accept: application/json" \
 ```
 
 ```json
-{ "data": { "text": "خەیاڵی ئەم ژینە نوێیە بۆ کوێ بەرم", "mode": "line", "confidence": 91.4, "duration_ms": 412, "model_version": "ckb-v1.0" } }
+{ "data": { "text": "خەیاڵی ئەم ژینە نوێیە بۆ کوێ بەرم", "mode": "line", "confidence": 91.4, "duration_ms": 412, "model_version": "ckb-v1.1" } }
 ```
 
 ### `POST /documents`: PDF or image, asynchronous
@@ -173,7 +190,7 @@ curl -i -H "Authorization: Bearer $TOKEN" -H "Accept: application/json" \
 ```
 
 ```json
-{ "data": { "id": "01jf…", "status": "queued", "original_name": "letter.pdf", "page_count": null, "mode": "page", "error": null, "model_version": "ckb-v1.0", "created_at": "…", "finished_at": null } }
+{ "data": { "id": "01jf…", "status": "queued", "original_name": "letter.pdf", "page_count": null, "mode": "page", "error": null, "model_version": "ckb-v1.1", "created_at": "…", "finished_at": null } }
 ```
 
 ### `GET /documents/{id}`: status and result
@@ -186,7 +203,7 @@ curl -H "Authorization: Bearer $TOKEN" -H "Accept: application/json" $API/docume
 { "data": { "id": "01jf…", "status": "done", "original_name": "letter.pdf", "page_count": 3, "mode": "page",
             "text": "…\n\n…\n\n…",
             "pages": [ { "page": 1, "text": "…", "duration_ms": 900 } ],
-            "error": null, "model_version": "ckb-v1.0", "created_at": "…", "finished_at": "…" } }
+            "error": null, "model_version": "ckb-v1.1", "created_at": "…", "finished_at": "…" } }
 ```
 
 `status` is `queued`, `processing`, `done` or `failed`. `text` (the pages joined with a blank line) and `pages` appear only when `done`. Another user's document returns **404**.
@@ -235,7 +252,8 @@ Open `http://localhost:8000/`. Pick, drop or paste an image, choose a layout, an
 
 ## Roadmap
 
-- [ ] Model `ckb-v1.1`, fine-tuned on real scanned text
+- [x] Model ckb-v1.1: fine-tuned on 95 Kurdish fonts (Dec 2026)
+- [ ] Model ckb-v1.2, fine-tuned on real scanned text
 - [ ] Public model release with evaluation results (CER / WER)
 - [ ] Public test set of real Sorani text images
 - [ ] Research paper
